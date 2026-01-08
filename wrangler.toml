@@ -1,0 +1,13 @@
+name = "finger"
+main = "build/index.js"
+compatibility_date = "2025-12-24"
+
+[build]
+command = "cargo install -q worker-build@^0.7 && worker-build --release"
+
+[[routes]]
+pattern = "REPLACE_WITH_ZONE_NAME/.well-known/webfinger*"
+zone_name = "REPLACE_WITH_ZONE_NAME"
+
+[vars]
+COGNITO_ISSUER_URL = "REPLACE_WITH_COGNITO_URL"
